@@ -5,10 +5,18 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class Main {
-
+    private static final Logger LOG = LogManager.getLogger(Main.class);
+    /**
+     * Запускает приложение и обрабатывает команды главного меню.
+     *
+     * @param args аргументы командной строки
+     */
     public static void main(String[] args) {
+        LOG.info("Приложение запущено.");
         Scanner scanner = new Scanner(System.in);
 
         boolean running = true;
@@ -35,7 +43,11 @@ public class Main {
             }
         }
     }
-
+    /**
+     * Показывает список доступных историй и обрабатывает выбор игрока.
+     *
+     * @param scanner источник ввода из консоли
+     */
     private static void selectScenario(Scanner scanner) {
         ScenarioCatalog catalog = new ScenarioCatalog();
 
@@ -79,6 +91,7 @@ public class Main {
                     }
 
                     Path selectedFolder = folders.get(number - 1);
+                    LOG.info("Выбрана история: {}", selectedFolder.getFileName());
                     startGame(scanner, selectedFolder);
                 } catch (NumberFormatException e) {
                     System.out.println("Введите номер истории.");
@@ -91,7 +104,12 @@ public class Main {
             }
         }
     }
-
+    /**
+     * Загружает выбранную историю и выполняет переходы между сценами.
+     *
+     * @param scanner источник ввода из консоли
+     * @param folder папка выбранной истории
+     */
     private static void startGame(Scanner scanner, Path folder) {
         try {
             StoryLoader loader = new StoryLoader();
@@ -149,9 +167,8 @@ public class Main {
                 }
             }
         } catch (IOException e) {
-            System.out.println(
-                    "Ошибка загрузки истории: " + e.getMessage()
-            );
+            LOG.error("Ошибка загрузки истории: {}", e.getMessage());
+
         }
     }
 }

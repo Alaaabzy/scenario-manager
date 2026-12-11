@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"ru.alziud","l":"Choice"},{"p":"ru.alziud","l":"Main"},{"p":"ru.alziud","l":"ScenarioCatalog"},{"p":"ru.alziud","l":"Scene"},{"p":"ru.alziud","l":"StoryLoader"}];updateSearchResults();

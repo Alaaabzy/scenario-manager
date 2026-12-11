@@ -10,7 +10,13 @@ import java.util.List;
 import java.util.Map;
 
 public class StoryLoader {
-
+    /**
+     * Загружает сцены из папки истории и проверяет переходы между ними.
+     *
+     * @param folder папка с файлом story.txt и текстами сцен
+     * @return таблица сцен, где ключом служит идентификатор сцены
+     * @throws IOException если файл не читается или сценарий содержит ошибку
+     */
     public Map<String, Scene> load(Path folder) throws IOException {
         Path storyFile = folder.resolve("story.txt");
 
@@ -78,7 +84,16 @@ public class StoryLoader {
 
         return scenes;
     }
-
+    /**
+     * Читает текст сцены и добавляет её в таблицу сцен.
+     *
+     * @param scenes таблица, в которую добавляется сцена
+     * @param folder папка истории
+     * @param id идентификатор сцены
+     * @param textFile имя файла с текстом сцены
+     * @param choices список доступных действий
+     * @throws IOException если данные сцены неверны или текст не читается
+     */
     private void addScene(Map<String, Scene> scenes, Path folder,
                           String id, String textFile,
                           List<Choice> choices) throws IOException {

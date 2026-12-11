@@ -7,7 +7,13 @@ import java.util.List;
 import java.util.stream.Stream;
 
 public class ScenarioCatalog {
-
+    /**
+     * Находит папки историй, в которых есть файл {@code story.txt}.
+     *
+     * @param directory папка со сценариями
+     * @return отсортированный список папок историй
+     * @throws IOException если не удалось прочитать каталог сценариев
+     */
     public List<Path> findScenarios(Path directory) throws IOException {
         if (!Files.isDirectory(directory)) {
             return List.of();
